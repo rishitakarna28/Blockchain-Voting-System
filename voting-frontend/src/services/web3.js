@@ -2,7 +2,7 @@ import Web3 from "web3";
 import ElectionABI from "../contracts/ElectionABI.json";
 import { toast } from "react-toastify";
 
-const CONTRACT_ADDRESS = "0xC9D806BC3F01556C15E54D909634ff7E20A0e006";
+const CONTRACT_ADDRESS = "0xE6f100F61f5e6B4e99947d38b1CD2221a2154A2A";
 
 let web3;
 let election;
