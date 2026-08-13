@@ -17,25 +17,25 @@ Solidity smart contract.
 
 ## Technology Stack
 
-  Layer                  Technology
-  ---------------------- ------------------
-  Frontend               React.js
-  Build Tool             Vite
-  Styling                Tailwind CSS
-  Blockchain             Ethereum Sepolia
-  Smart Contract         Solidity
-  Blockchain Framework   Truffle
-  Blockchain Library     Web3.js
-  Wallet                 MetaMask
-  Local Blockchain       Ganache
-  Backend                Node.js
-  API                    Express.js
-  Database               MongoDB Atlas
-  HTTP Client            Axios
-  Notifications          React Toastify
-  Version Control        Git + GitHub
-  Frontend Hosting       Vercel
-  Backend Hosting        Render
+| Layer | Technology |
+|---|---|
+| Frontend | React.js |
+| Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Blockchain | Ethereum Sepolia |
+| Smart Contract | Solidity |
+| Blockchain Framework | Truffle |
+| Blockchain Library | Web3.js |
+| Wallet | MetaMask |
+| Local Blockchain | Ganache |
+| Backend | Node.js |
+| API | Express.js |
+| Database | MongoDB Atlas |
+| HTTP Client | Axios |
+| Notifications | React Toastify |
+| Version Control | Git + GitHub |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
 
 ## How the Project Works
 
