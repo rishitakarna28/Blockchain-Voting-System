@@ -1,620 +1,358 @@
 # Blockchain Voting System
 
-A full-stack decentralized voting application that enables secure, transparent, and tamper-resistant elections using **Solidity, Web3.js, MetaMask, React, Node.js, Express, and MongoDB**.
+A decentralized voting application built using **React, Node.js,
+MongoDB, and Ethereum blockchain**. The project allows an admin to
+create and manage an election, while voters connect their MetaMask
+wallets to cast votes. The actual voting process is handled by a
+Solidity smart contract.
 
-The system combines blockchain technology for **vote integrity and voter verification** with a traditional backend for **election metadata and result history**.
+## Features
 
----
+-   Admin wallet-based access for managing elections.
+-   Create elections and add candidates.
+-   Start and end elections through the smart contract.
+-   One wallet can vote only once in an election.
+-   Winner and candidate vote counts are calculated from the blockchain.
+-   MongoDB stores election metadata and completed-election results.
 
-## 📌 Project Overview
+## Technology Stack
 
-Traditional voting applications usually store voting data in a centralized database. This creates a single point of trust and makes it difficult to independently verify whether votes have been modified.
+  Layer                  Technology
+  ---------------------- ------------------
+  Frontend               React.js
+  Build Tool             Vite
+  Styling                Tailwind CSS
+  Blockchain             Ethereum Sepolia
+  Smart Contract         Solidity
+  Blockchain Framework   Truffle
+  Blockchain Library     Web3.js
+  Wallet                 MetaMask
+  Local Blockchain       Ganache
+  Backend                Node.js
+  API                    Express.js
+  Database               MongoDB Atlas
+  HTTP Client            Axios
+  Notifications          React Toastify
+  Version Control        Git + GitHub
+  Frontend Hosting       Vercel
+  Backend Hosting        Render
 
-This project uses a blockchain smart contract to record votes.
+## How the Project Works
 
-Once a vote is successfully recorded on the blockchain:
+### 1. Admin creates an election
 
-* It cannot be modified through the application.
-* A wallet can vote only once per election.
-* Vote counts are maintained by the smart contract.
-* Election results can be verified from blockchain data.
+The admin connects the authorized MetaMask wallet and creates an
+election.
 
-MongoDB is used only for application-level information such as election details, contract addresses, election status, and winner summaries.
+Election information such as:
 
----
+-   Title
+-   Description
+-   Contract address
+-   Status
+-   Winner
 
-## ✨ Key Features
+is stored in MongoDB.
 
-### 👤 Voter Features
+### 2. Admin adds candidates
 
-* Connect to the application using MetaMask.
-* View the currently active election.
-* View registered candidates.
-* Cast a vote using a blockchain transaction.
-* Prevent multiple votes from the same wallet.
-* View election status.
-* View final election results.
+The admin adds candidate name and party.
 
-### 👑 Admin Features
+Candidate information and vote counts are maintained by the Solidity
+smart contract.
 
-* Admin access restricted to the authorized MetaMask wallet.
-* Create election information.
-* Add candidates.
-* Start an election.
-* End an election.
-* View candidate vote counts.
-* Determine the winner through the smart contract.
-* Store completed election results in MongoDB.
+### 3. Admin starts the election
 
-### 🔗 Blockchain Features
+Once the candidates are added, the admin starts the election.
 
-* Solidity smart contract.
-* Truffle development framework.
-* Web3.js blockchain interaction.
-* MetaMask wallet integration.
-* One-wallet-one-vote enforcement.
-* Blockchain-based vote counting.
-* Smart-contract-based winner calculation.
+The election status is synchronized between the smart contract and
+MongoDB.
 
-### 🗄 Backend Features
+### 4. Voter connects MetaMask
 
-* Node.js + Express REST API.
-* MongoDB Atlas database.
-* Election metadata management.
-* Current election API.
-* Election status synchronization.
-* Winner/result storage.
-* Separation between blockchain data and application metadata.
+A voter opens the application and connects MetaMask.
 
----
+For the deployed version, MetaMask must be connected to **Ethereum
+Sepolia**.
 
-# 🏗️ System Architecture
+### 5. Voter casts a vote
 
-```text
-                    ┌──────────────────────┐
-                    │     React Frontend   │
-                    │      Vite + UI       │
-                    └──────────┬───────────┘
-                               │
-                    ┌──────────┴───────────┐
-                    │                      │
-                    ▼                      ▼
-            ┌───────────────┐      ┌───────────────┐
-            │ Express API   │      │    Web3.js    │
-            │ Node.js       │      │   MetaMask     │
-            └───────┬───────┘      └───────┬───────┘
-                    │                      │
-                    ▼                      ▼
-            ┌───────────────┐      ┌───────────────┐
-            │   MongoDB     │      │ Solidity      │
-            │   Atlas       │      │ Smart Contract│
-            └───────────────┘      └───────┬───────┘
-                                           │
-                                           ▼
-                                      Blockchain
+The voter selects a candidate and confirms the transaction in MetaMask.
+
+``` text
+React
+  ↓
+Web3.js
+  ↓
+MetaMask
+  ↓
+Election Smart Contract
+  ↓
+Vote recorded on Ethereum
 ```
 
----
+The smart contract maintains voter information and prevents the same
+wallet from voting more than once.
 
-# 🛠️ Technology Stack
+### 6. Admin ends the election
 
-| Layer                | Technology                     |
-| -------------------- | ------------------------------ |
-| Frontend             | React.js                       |
-| Build Tool           | Vite                           |
-| Styling              | Tailwind CSS                   |
-| Blockchain           | Ethereum-compatible blockchain |
-| Smart Contract       | Solidity                       |
-| Blockchain Framework | Truffle                        |
-| Blockchain Library   | Web3.js                        |
-| Wallet               | MetaMask                       |
-| Local Blockchain     | Ganache                        |
-| Backend              | Node.js                        |
-| API                  | Express.js                     |
-| Database             | MongoDB / MongoDB Atlas        |
-| API Client           | Axios                          |
-| Notifications        | React Toastify                 |
-| Version Control      | Git + GitHub                   |
+The admin ends the election through the Admin page.
 
----
+The smart contract calculates the winner and returns:
 
-# 📂 Project Structure
+``` text
+Winner Name
+Winner Party
+Winner Votes
+```
 
-```text
+The frontend sends this winner information to the backend, which stores
+the completed election result in MongoDB.
+
+### 7. Results page
+
+The Results page displays:
+
+-   Total votes
+-   Number of candidates
+-   Election status
+-   Winner
+-   Winner party
+-   Winner vote count
+-   Candidate-wise vote counts
+
+## Blockchain and MongoDB Roles
+
+The two systems have different responsibilities.
+
+### Blockchain stores
+
+-   Admin wallet
+-   Candidate information
+-   Vote counts
+-   Voter voting state
+-   Election state
+-   Winner calculation
+
+### MongoDB stores
+
+-   Election title
+-   Election description
+-   Contract address
+-   Election status
+-   Winner summary
+-   Created and updated timestamps
+
+The **blockchain is responsible for the actual voting data and winner
+calculation**. MongoDB is mainly used for application-level election
+information and storing the completed result.
+
+## Project Structure
+
+``` text
 Blockchain-Voting-System/
 │
-├── backend/
-│   ├── config/
-│   │   └── db.js
-│   │
-│   ├── controllers/
-│   │   └── electionController.js
-│   │
-│   ├── models/
-│   │   └── Election.js
-│   │
-│   ├── routes/
-│   │   └── electionRoutes.js
-│   │
-│   ├── .env
-│   ├── server.js
-│   └── package.json
-│
-├── frontend/
+├── voting-frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── CandidateForm.jsx
-│   │   │   ├── CandidateTable.jsx
-│   │   │   ├── DashboardCard.jsx
-│   │   │   ├── ElectionStatus.jsx
-│   │   │   ├── Footer.jsx
-│   │   │   ├── Navbar.jsx
-│   │   │   └── WalletButton.jsx
-│   │   │
 │   │   ├── pages/
-│   │   │   ├── Home.jsx
-│   │   │   ├── Admin.jsx
-│   │   │   ├── Vote.jsx
-│   │   │   └── Results.jsx
-│   │   │
 │   │   ├── services/
 │   │   │   ├── api.js
 │   │   │   └── web3.js
-│   │   │
 │   │   └── App.jsx
-│   │
 │   ├── package.json
 │   └── vite.config.js
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
 │
 ├── contracts/
 │   └── Election.sol
 │
 ├── migrations/
-│   └── ...
+│   └── 2_deploy_contract.js
 │
 ├── build/
 │   └── contracts/
 │       └── Election.json
 │
-├── test/
-│   └── ...
-│
 ├── truffle-config.js
 ├── package.json
+├── .gitignore
 └── README.md
 ```
 
----
+## Local Setup
 
-# 🔄 Application Workflow
+### 1. Clone the repository
 
-## 1. Admin Creates an Election
-
-The administrator connects the authorized MetaMask wallet.
-
-The admin enters the election title and creates the election.
-
-Election metadata is stored in MongoDB.
-
-The blockchain smart contract manages the actual voting process.
-
----
-
-## 2. Admin Adds Candidates
-
-The admin adds candidates through the Admin Dashboard.
-
-Candidate information is stored in the smart contract.
-
-Each candidate receives a unique ID and starts with zero votes.
-
----
-
-## 3. Admin Starts the Election
-
-The admin clicks **Start Election**.
-
-Two systems are updated:
-
-```text
-React
-   │
-   ├── Web3.js → Smart Contract
-   │                 │
-   │                 └── Election Started
-   │
-   └── Express API → MongoDB
-                         │
-                         └── status = Running
-```
-
----
-
-## 4. Voter Connects MetaMask
-
-A voter opens the public voting application and connects MetaMask.
-
-The voter does not need access to the Admin Dashboard.
-
-The application displays the active candidates.
-
----
-
-## 5. Voter Casts a Vote
-
-The voter selects a candidate.
-
-MetaMask asks the voter to confirm the blockchain transaction.
-
-After confirmation:
-
-```text
-MetaMask
-   ↓
-Web3.js
-   ↓
-Election Smart Contract
-   ↓
-Vote Recorded
-```
-
-The smart contract verifies:
-
-```solidity
-require(!hasVoted[msg.sender], "You have already voted");
-```
-
-Therefore, the same wallet cannot vote twice.
-
----
-
-## 6. Admin Ends the Election
-
-The administrator connects the admin wallet and selects **End Election**.
-
-The smart contract calculates the winner.
-
-The frontend retrieves:
-
-```text
-Winner Name
-Winner Party
-Winner Vote Count
-```
-
-The result is then sent to the backend.
-
-MongoDB stores the election summary.
-
----
-
-## 7. Results
-
-The Results page displays:
-
-* Total votes
-* Number of candidates
-* Election status
-* Winner
-* Winner's party
-* Winner's vote count
-* Candidate-wise vote counts
-
----
-
-# 🗃️ Data Storage Design
-
-The project intentionally separates blockchain data from application metadata.
-
-## Blockchain Stores
-
-```text
-Candidate ID
-Candidate Name
-Party
-Vote Count
-Voter Wallet
-Voting Status
-Election State
-Winner Calculation
-```
-
-Blockchain data is used for the core voting process.
-
----
-
-## MongoDB Stores
-
-```text
-Election Title
-Contract Address
-Election Status
-Winner Name
-Winner Party
-Winner Votes
-Creation Date
-Ending Date
-```
-
-MongoDB is used for application-level metadata and election history.
-
----
-
-# 🔐 Security Design
-
-### Admin Authorization
-
-The smart contract stores the administrator wallet:
-
-```solidity
-address public admin;
-```
-
-Administrative functions use:
-
-```solidity
-modifier onlyAdmin()
-```
-
-Only the wallet that deployed the contract can perform administrative operations.
-
-### Voter Protection
-
-Each wallet can vote only once:
-
-```solidity
-mapping(address => bool) public hasVoted;
-```
-
-Before accepting a vote, the smart contract verifies whether the wallet has already voted.
-
-### Blockchain Integrity
-
-Votes are recorded through the smart contract rather than being directly inserted into MongoDB.
-
-This prevents the backend from simply changing vote counts.
-
----
-
-# 📡 Backend API
-
-The Express backend exposes REST APIs for election metadata.
-
-### Create Election
-
-```http
-POST /api/elections
-```
-
-### Get All Elections
-
-```http
-GET /api/elections
-```
-
-### Get Current Election
-
-```http
-GET /api/elections/current
-```
-
-### Update Election Status
-
-```http
-PUT /api/elections/start
-```
-
-### End Election and Store Winner
-
-```http
-PUT /api/elections/end
-```
-
----
-
-# ⚙️ Local Development Setup
-
-## Prerequisites
-
-Install:
-
-* Node.js
-* Git
-* Ganache
-* MetaMask
-* Truffle
-* MongoDB Atlas account
-
----
-
-# 1. Clone the Repository
-
-```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+``` bash
+git clone https://github.com/rishitakarna28/Blockchain-Voting-System.git
 cd Blockchain-Voting-System
 ```
 
----
+### 2. Install backend dependencies
 
-# 2. Install Frontend Dependencies
-
-```bash
-cd frontend
-npm install
-```
-
----
-
-# 3. Install Backend Dependencies
-
-Open another terminal:
-
-```bash
+``` bash
 cd backend
 npm install
 ```
 
----
+Create a `.env` file:
 
-# 4. Configure MongoDB
-
-Create:
-
-```text
-backend/.env
-```
-
-Example:
-
-```env
+``` env
 PORT=3000
 MONGODB_URI=YOUR_MONGODB_ATLAS_CONNECTION_STRING
 ```
 
-Do not commit `.env` to GitHub.
+Start the backend:
 
----
-
-# 5. Start Ganache
-
-Start Ganache and use the configured local blockchain network.
-
-Make sure MetaMask is connected to the same Ganache network.
-
----
-
-# 6. Compile Smart Contract
-
-From the project root:
-
-```bash
-truffle compile
-```
-
----
-
-# 7. Deploy Smart Contract Locally
-
-```bash
-truffle migrate --reset
-```
-
-Copy the deployed contract address and configure it in the frontend Web3 service.
-
----
-
-# 8. Start Backend
-
-```bash
-cd backend
+``` bash
 npm run dev
 ```
 
-Backend:
+Backend runs on:
 
-```text
+``` text
 http://localhost:3000
 ```
 
----
-
-# 9. Start Frontend
+### 3. Install frontend dependencies
 
 Open another terminal:
 
-```bash
-cd frontend
+``` bash
+cd voting-frontend
+npm install
 npm run dev
 ```
 
-Frontend:
+Frontend runs on:
 
-```text
+``` text
 http://localhost:5173
 ```
 
----
+### 4. Run the blockchain locally
 
-# 🧪 Local Testing Flow
+Start Ganache and connect MetaMask to the Ganache network.
 
-A complete election can be tested using the following sequence:
+From the project root:
 
-```text
-1. Start Ganache
-       ↓
-2. Deploy Election Contract
-       ↓
-3. Start Backend
-       ↓
-4. Start React Frontend
-       ↓
-5. Connect Admin MetaMask Wallet
-       ↓
-6. Create Election
-       ↓
-7. Add Candidates
-       ↓
-8. Start Election
-       ↓
-9. Connect Voter Wallet
-       ↓
-10. Vote
-       ↓
-11. Verify One-Vote Restriction
-       ↓
-12. End Election
-       ↓
-13. Calculate Winner
-       ↓
-14. Save Winner in MongoDB
-       ↓
-15. Display Results
+``` bash
+truffle compile
+truffle migrate --reset
 ```
 
----
+Update the deployed contract address in:
 
+``` text
+voting-frontend/src/services/web3.js
+```
 
+## Deployment
 
-# 📊 Project Highlights
+### Smart Contract
 
-This project demonstrates practical knowledge of:
+The final application uses **Ethereum Sepolia**.
 
-* Blockchain application development
-* Smart contract development
-* Solidity
-* Ethereum-compatible networks
-* Truffle
-* Web3.js
-* MetaMask integration
-* React.js
-* REST APIs
-* Node.js
-* Express.js
-* MongoDB
-* Git and GitHub
-* Full-stack application architecture
-* Blockchain and database synchronization
+Compile:
 
----
+``` bash
+truffle compile
+```
 
-# 🔮 Future Improvements
+Deploy:
 
-Potential improvements include:
+``` bash
+truffle migrate --reset --network sepolia
+```
 
-* Election history dashboard
-* Automatic smart-contract deployment for new elections
-* Public blockchain explorer links for verification
-* Student identity verification
-* Role-based access control
-* Cloud deployment with CI/CD
+After deployment, update the contract address in:
 
----
+``` text
+voting-frontend/src/services/web3.js
+```
 
+### Backend --- Render
 
+The backend is deployed on Render.
 
+Live backend:
 
+**https://blockchain-voting-system-dx19.onrender.com**
 
-### Technologies
+MongoDB Atlas connection details are configured through Render
+environment variables.
 
-`React` `Node.js` `Express` `MongoDB` `Solidity` `Truffle` `Web3.js` `MetaMask` `Ganache` `Tailwind CSS`
+### Frontend --- Vercel
 
+The frontend is deployed using Vercel.
+
+Recommended settings:
+
+``` text
+Root Directory: voting-frontend
+Build Command: npm run build
+Output Directory: dist
+```
+
+If the frontend uses a Vite API environment variable:
+
+``` env
+VITE_API_URL=https://blockchain-voting-system-dx19.onrender.com/api
+```
+
+## Creating a New Election
+
+The current smart contract follows this lifecycle:
+
+``` text
+Not Started
+     ↓
+Running
+     ↓
+Ended
+```
+
+After an election is ended, a fresh election should use a **new smart
+contract deployment**.
+
+``` bash
+truffle migrate --reset --network sepolia
+```
+
+Then update the new contract address in `web3.js` and redeploy the
+frontend.
+
+## Limitations
+
+-   The system provides one-vote-per-wallet, but it does not verify the
+    real-world identity of the wallet owner.
+-   This is an academic/portfolio project and has not undergone a formal
+    smart-contract security audit.
+-   It is not intended for real government or legally binding elections.
+
+## Future Improvements
+
+1.  Election history and multiple-election management.
+2.  Better identity verification and role-based access control.
+3.  Automated testing, CI/CD, and smart-contract security auditing.
+4.  Improved election scheduling and tie handling.
+5.  Docker-based deployment and improved scalability.
+
+## Deployment Links
+
+**GitHub:**\
+https://github.com/rishitakarna28/Blockchain-Voting-System
+
+**Backend API:**\
+https://blockchain-voting-system-dx19.onrender.com
+
+**Frontend:**\
+Add the final Vercel URL here.
